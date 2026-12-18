@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020513">
+<title>2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-heart" viewBox="0 0 100 100">
+    <path d="M50 90 C 8 62 -2 34 14 19 C 27 7 44 13 50 27 C 56 13 73 7 86 19 C 102 34 92 62 50 90 Z"/>
+  </symbol>
+  <symbol id="i-down" viewBox="0 0 24 24">
+    <path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24">
+    <path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24">
+    <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z" fill="currentColor"/>
+    <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24">
+    <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4z" fill="currentColor"/>
+    <path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- Fundo -->
+<div class="bg-glow glow-a"></div>
+<div class="bg-glow glow-b"></div>
+<canvas id="hearts" aria-hidden="true"></canvas>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<main id="stage">
+
+  <!-- 0 · 2026 → 2027 -->
+  <section class="scene scene-intro active" id="scene-intro">
+    <button class="year-btn" id="yearBtn" type="button" aria-label="2026. Toque para continuar">
+      <span class="ring"></span>
+      <span class="shock"></span>
+      <span class="shock s2"></span>
+      <span class="year" aria-hidden="true"><span class="d" style="--i:0">2</span><span class="d" style="--i:1">0</span><span class="d" style="--i:2">2</span><span class="d roll" style="--i:3"><span class="roll-col"><span>6</span><span>7</span></span></span></span>
+    </button>
+    <p class="hint">toque para continuar</p>
+  </section>
+
+  <!-- 1 · Carta -->
+  <section class="scene scene-letter" id="scene-letter">
+    <div class="letter-scroll" id="letterScroll">
+      <article class="letter">
+
+        <div class="ornament reveal">
+          <span></span>
+          <svg class="mini-heart" aria-hidden="true"><use href="#i-heart"/></svg>
+          <span></span>
+        </div>
+
+        <p class="reveal">Às vezes paro para pensar em tudo o que aconteceu desde que você entrou na minha vida e percebo o quanto sou privilegiado por ter encontrado alguém como você. Não é pouca coisa ter uma pessoa que me faz tão bem, que me dá tanto carinho, que me entende, me acompanha e faz com que até os dias mais comuns tenham algum motivo para serem especiais. Eu sou grato por cada conversa, cada demonstração de amor, cada momento que compartilhamos e até pelas pequenas coisas que talvez você nem perceba que faz, mas que significam muito para mim. Ter você comigo é uma das melhores coisas que já me aconteceram.</p>
+
+        <p class="reveal">Você é simplesmente perfeito. Quando penso em tudo o que admiro, gosto e amo em uma pessoa, encontro tudo isso em você. Eu adoro sua existência, sua companhia, sua personalidade (minha favorita), seu jeito de me tratar e a maneira como você consegue me fazer feliz sem precisar de grandes acontecimentos. Amo você em tantos aspectos que seria impossível enumerar todos eles sem deixar alguma coisa de fora. Gosto de conhecer cada detalhe seu, de descobrir cada vez mais sobre você e de ter a oportunidade de acompanhar sua vida de tão perto. Se eu pudesse escolher novamente, entre todas as pessoas que existem neste mundo, ainda seria você quem eu procuraria.</p>
+
+        <p class="reveal">É impressionante como você consegue me fazer esquecer, mesmo que por alguns instantes, todas as desgraças desse mundo e os problemas que carrego na minha própria vida. Não significa que eles desapareçam, mas, quando estou com você, eles deixam de ocupar todo o espaço que costumam ocupar na minha cabeça. Você me dá motivos para sorrir quando tenho tantos outros para fazer o contrário. Sua presença torna tudo melhor, e saber que tenho alguém tão incrível ao meu lado é suficiente para mudar completamente a maneira como enxergo muitos dos meus dias. Eu poderia passar horas falando sobre as coisas ruins que acontecem comigo e ainda assim terminaria pensando em como sou feliz por ter você. É quase injusto que uma única pessoa consiga fazer tanto bem à minha vida, mas você consegue, e eu espero que nunca tenha dúvidas do quanto isso significa para mim.</p>
+
+        <p class="reveal">Você também faz por mim coisas que, sinceramente, eu achei que não receberia nem pela metade. Em muitos momentos, eu sequer imaginava que seria possível encontrar alguém que me oferecesse tanto amor, carinho, compreensão e felicidade. Você ultrapassa expectativas que eu nem sabia se deveria ter. Faz com que eu perceba que não estava pedindo demais ao desejar ser amado de verdade, apenas ainda não tinha encontrado alguém que me mostrasse isso da maneira que você mostra. E eu não quero que pense que considero qualquer uma dessas coisas uma obrigação sua. Pelo contrário, valorizo cada gesto justamente porque sei que você não precisa fazer nada disso, mas escolhe fazer. Eu vejo seu esforço, reconheço seu carinho e sou profundamente grato por tudo o que você representa na minha vida.</p>
+
+        <p class="reveal">E, caso algum dia me perguntem qual foi a melhor data da minha vida, minha resposta sempre será <span class="date">18/04/2025</span>. Não importa quantos anos passem, quantas outras datas especiais apareçam ou quantas coisas boas ainda aconteçam comigo. Foi naquele dia que conheci você, e nenhuma outra data poderia ocupar o mesmo lugar. Talvez, naquele momento, eu não tivesse noção de tudo o que aquela mensagem do tik tok significaria, mas hoje consigo olhar para trás e perceber que foi o começo de algo que eu jamais gostaria de perder. É uma data que guardo com um carinho absurdo, porque ela representa o início da minha história com a pessoa que se tornou tão importante para mim. Se existe um dia que eu gostaria de agradecer por ter acontecido, é esse.</p>
+
+        <p class="reveal">Quero que você entenda que não existe exagero na importância que dou a você. Eu realmente considero sua felicidade, sua presença e seu bem-estar coisas extremamente valiosas para mim. Você vale cada esforço, cada dificuldade enfrentada e até mesmo todo o meu sangue derramado. Não estou falando isso por impulso ou para escrever uma frase bonita, mas porque, quando penso no que você significa, percebo que não existe sofrimento passado que me faça considerar menos valioso ter encontrado alguém como você. Tudo o que vivi até chegar aqui faz parte da minha história, mas conhecer você é uma das partes que eu mais amo nela.</p>
+
+        <p class="reveal">Eu espero conseguir retribuir, nem que seja uma parte, de tudo o que você faz por mim. Quero que você também tenha em mim alguém com quem possa contar, alguém que faça seus dias melhores e que nunca deixe você se sentir sozinho diante das dificuldades. Quero participar das suas conquistas, acompanhar seus planos, conhecer seus sonhos e estar presente até nas situações mais simples. Não quero estar ao seu lado somente quando tudo estiver bem, porque amar você não depende das circunstâncias. Os problemas da vida podem ser muitos, os dias podem ser péssimos e o mundo pode continuar sendo esse lugar tão complicado, mas nada disso muda o que sinto por você.</p>
+
+        <p class="reveal">Obrigado por mais um ano, por cada segundo que dividimos e por ser essa pessoa tão extraordinária na minha vida. Obrigado por me dar muito mais do que eu esperava receber e por me fazer experimentar uma felicidade que eu não trocaria por absolutamente nada. Eu adoro você, admiro você e amo você de uma maneira que não diminui com o passar do tempo. Pelo contrário, quanto mais conheço você, mais motivos encontro para continuar me apaixonando.</p>
+
+        <p class="reveal">Sei que ainda temos muita coisa pela frente, e não faço ideia de tudo o que os próximos anos vão trazer, mas tenho uma certeza: quero continuar vivendo cada um deles com você. Quero olhar para trás daqui a muitos anos e perceber que <span class="date">18/04/2025</span> foi apenas o começo de uma vida inteira de lembranças ao seu lado.</p>
+
+        <p class="reveal closing">Você é a minha pessoa favorita, meu amor, e eu nunca vou deixar de agradecer por ter tido a sorte de encontrar você. Eu amo você mais do que qualquer texto conseguiria demonstrar, e espero que a vida me dê muitos outros anos para provar isso. E saiba que nada nesse mundo vai tirar a maior conquista da minha vida de mim.</p>
+
+        <div class="arrow-slot in-flow"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 2 · Slide de texto -->
+  <section class="scene scene-quote" id="scene-quote" data-arrow-delay="3600">
+    <div class="center">
+      <svg class="mini-heart" aria-hidden="true"><use href="#i-heart"/></svg>
+      <h2 class="quote" data-split="words">E que nos olhem e tenham certeza que seguimos o exemplo de:</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 3 · Homura e Madoka -->
+  <section class="scene scene-couple" id="scene-c1" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem1.jpg" alt="Homura e Madoka" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem1.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Homura e Madoka</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 4 · Goku e Chi-Chi -->
+  <section class="scene scene-couple" id="scene-c2" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem2.jpg" alt="Goku e Chi-Chi" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem2.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Goku e Chi-Chi</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 5 · Maka e Soul -->
+  <section class="scene scene-couple" id="scene-c3" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem3.jpg" alt="Maka e Soul" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem3.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Maka e Soul</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 6 · Mitsuri e Obanai -->
+  <section class="scene scene-couple" id="scene-c4" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem4.jpg" alt="Mitsuri e Obanai" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem4.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Mitsuri e Obanai</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 7 · Oden e Toki -->
+  <section class="scene scene-couple" id="scene-c5" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem5.jpg" alt="Oden e Toki" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem5.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Oden e Toki</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+  <!-- 8 · Naruto e Hinata -->
+  <section class="scene scene-couple" id="scene-c6" data-arrow-delay="3300">
+    <div class="couple">
+      <div class="frame-wrap">
+        <figure class="frame">
+          <img src="imagem6.jpg" alt="Naruto e Hinata" decoding="async">
+          <div class="ph"><svg aria-hidden="true"><use href="#i-heart"/></svg><span>imagem6.jpg</span></div>
+        </figure>
+      </div>
+      <h3 class="names">Naruto e Hinata</h3>
+      <span class="rule"></span>
+    </div>
+    <div class="arrow-slot"></div>
+  </section>
+
+</main>
+
+<nav class="dots" id="dots" aria-hidden="true"></nav>
+
+<button class="music-btn" id="musicBtn" type="button" aria-label="Silenciar música" aria-pressed="true">
+  <svg class="i-on" aria-hidden="true"><use href="#i-sound"/></svg>
+  <svg class="i-off" aria-hidden="true"><use href="#i-mute"/></svg>
+</button>
+
+<audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
